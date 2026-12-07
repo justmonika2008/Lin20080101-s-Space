@@ -23,19 +23,29 @@
   <section class="page page-2">
     <div class="content-wrapper glass-panel fade-in-element">
       
-      <!-- 顶部：More about me -->
+      <!-- 顶部：More about me (手绘头像放在这里) -->
       <div class="center-block">
-        <div class="circle-icon hover-scale"></div>
+        <div class="circle-icon hover-scale" style="overflow: hidden; border: 2px solid rgba(255,255,255,0.8);">
+          <!-- 替换成你的手绘图 -->
+          <img src="avatar.png" alt="Avatar" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
         <h2>More about me</h2>
       </div>
 
       <!-- 中间：两侧分栏 -->
       <div class="split-block">
-        <!-- 左侧：Contact Me -->
+        <!-- 左侧：Contact Me (地球图标放在这里) -->
         <div class="side-block">
           <div class="title-row">
             <h3>Contact Me</h3>
-            <div class="circle-icon small hover-scale"></div>
+            <div class="circle-icon small">
+              <!-- 地球图标 SVG -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
           </div>
           <div class="icons-row">
             <!-- Bilibili 按钮 -->
@@ -54,11 +64,17 @@
           </div>
         </div>
 
-        <!-- 右侧：Suggestion -->
+        <!-- 右侧：Suggestion (邮件图标放在这里) -->
         <div class="side-block">
           <div class="title-row">
             <h3>Suggestion</h3>
-            <div class="circle-icon small hover-scale"></div>
+            <div class="circle-icon small">
+              <!-- 邮件图标 SVG -->
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </div>
           </div>
           <div class="email-list">
             <a href="mailto:linlanyue20080101@gmail.com" class="email-item hover-slide">
@@ -85,7 +101,7 @@
 
   <!-- ===== 右上角悬浮音乐播放器 ===== -->
   <div class="music-player glass-panel" id="music-player">
-    <audio id="bgm">
+    <audio id="bgm" preload="metadata">
       <source src="song1.m4a" data-name="stasis-Moe Shop" type="audio/mp4">
       <source src="song2.m4a" data-name="latte(feat. 詩歩)-Room97&詩歩" type="audio/mp4">
       <source src="song3.m4a" data-name="Sad Machine-Porter Robinson" type="audio/mp4">
@@ -120,9 +136,7 @@
 
     <div class="playlist-drawer">
       <button id="toggle-list-btn" class="list-title">List</button>
-      <div id="playlist-container" class="playlist-items">
-        <!-- JS 将在这里自动生成歌单 -->
-      </div>
+      <div id="playlist-container" class="playlist-items"></div>
     </div>
   </div>
 
