@@ -1,0 +1,390 @@
+/* ===== 基础重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* ===== 页面基础布局 ===== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.page-1 { background-image: url('bg1.jpg'); }
+.page-2 { background-image: url('bg2.jpg'); }
+
+/* ===== 毛玻璃面板 ===== */
+.glass-panel {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 900px;
+}
+
+/* ===== 第一页内容 ===== */
+.page-1 .content-wrapper {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.main-title {
+  font-size: 3.5rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+  animation: bounce 2s infinite;
+}
+
+.arrow-down {
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+  margin-top: 10px;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-10px); }
+  60% { transform: translateY(-5px); }
+}
+
+/* ===== 第二页排版 ===== */
+.center-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60px;
+}
+
+.center-block h2 {
+  font-size: 2rem;
+  font-weight: 400;
+  margin-top: 16px;
+}
+
+.split-block {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.side-block { flex: 1; }
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.title-row h3 {
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.icons-row {
+  display: flex;
+  gap: 16px;
+}
+
+/* 圆圈图标样式 */
+.circle-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle-icon.small {
+  width: 30px;
+  height: 30px;
+  border-width: 1px;
+}
+
+.social-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ===== 动画效果 ===== */
+.hover-scale {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.hover-scale:hover {
+  transform: scale(1.15);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* ===== Suggestion 邮箱列表 ===== */
+.email-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.email-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.email-icon {
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.hover-slide {
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s, box-shadow 0.3s;
+}
+
+.hover-slide:hover {
+  transform: translateX(10px);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.scroll-hint-bottom {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.6;
+  margin-top: 40px;
+}
+
+/* ===== 滚动渐入动画 ===== */
+.fade-in-element {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in-element.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =======================================
+   右上角悬浮音乐播放器（带抽屉）
+   ======================================= */
+.music-player {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  display: flex;
+  z-index: 999;
+  padding: 0 !important;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  width: auto;
+  max-width: none;
+}
+
+/* 左侧主控制区 */
+.player-main {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 200px;
+}
+
+.now-playing-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.song-title-container {
+  width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#song-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  display: inline-block;
+}
+
+@keyframes slideUpFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-title {
+  animation: slideUpFade 0.5s ease forwards;
+}
+
+/* 播放控制按钮 */
+.player-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.player-controls button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.player-controls button:hover {
+  transform: scale(1.15);
+}
+
+#music-btn.spinning svg {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* =======================================
+   右侧抽屉区（已修复拥挤问题）
+   ======================================= */
+.playlist-drawer {
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.4s ease;
+  width: 50px; /* 收起时的宽度 */
+}
+
+.playlist-drawer.open {
+  width: 260px; /* 展开时的宽度 */
+}
+
+.list-title {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 16px 0;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+  flex-shrink: 0;
+}
+.list-title:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* 歌单滚动列表 */
+.playlist-items {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 360px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 10px;
+}
+
+/* 滚动条美化 */
+.playlist-items::-webkit-scrollbar { width: 6px; }
+.playlist-items::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); }
+.playlist-items::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 3px; }
+.playlist-items::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.5); }
+
+/* 单首歌曲样式（撑开行距） */
+.playlist-item {
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; /* 太长自动显示省略号 */
+  
+  flex-shrink: 0;
+  height: 42px; /* 固定行高，防止挤压 */
+  display: flex;
+  align-items: center;
+  transition: background 0.2s;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.playlist-item.active {
+  color: #fff;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.1);
+  border-left: 3px solid #fff; /* 左侧高亮提示 */
+  padding-left: 13px; /* 补齐边框造成的偏移 */
+}
+
+/* ===== 手机端适配 ===== */
+@media (max-width: 768px) {
+  .main-title { font-size: 2rem; }
+  .split-block { flex-direction: column; align-items: center; text-align: center; gap: 30px; }
+  .title-row { justify-content: center; }
+  .icons-row { justify-content: center; }
+  .glass-panel { padding: 30px 20px; }
+  .email-item { font-size: 0.85rem; }
+  
+  .music-player { top: 15px; right: 15px; transform: scale(0.9); transform-origin: top right; }
+  .playlist-drawer.open { width: 220px; }
+}
