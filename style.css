@@ -9,7 +9,7 @@ body {
   font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
   color: #fff;
   overflow-x: hidden;
-  scroll-behavior: smooth; /* 平滑滚动 */
+  scroll-behavior: smooth;
 }
 
 /* ===== 页面基础布局 ===== */
@@ -21,10 +21,9 @@ body {
   position: relative;
   background-size: cover;
   background-position: center;
-  background-attachment: fixed; /* 背景视差固定 */
+  background-attachment: fixed;
 }
 
-/* 背景图 */
 .page-1 { background-image: url('bg1.jpg'); }
 .page-2 { background-image: url('bg2.jpg'); }
 
@@ -218,6 +217,148 @@ body {
   transform: translateY(0);
 }
 
+/* =======================================
+   右上角悬浮音乐播放器（带抽屉）
+   ======================================= */
+.music-player {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  display: flex;
+  z-index: 999;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+  width: auto;
+  max-width: none;
+}
+
+/* 左侧主控制区 */
+.player-main {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 180px;
+}
+
+.now-playing-label {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.song-title-container {
+  width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+#song-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  display: inline-block;
+}
+
+@keyframes slideUpFade {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.animate-title {
+  animation: slideUpFade 0.5s ease forwards;
+}
+
+/* 播放控制按钮 */
+.player-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.player-controls button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.player-controls button:hover {
+  transform: scale(1.15);
+}
+
+#music-btn.spinning svg {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* 右侧抽屉区 */
+.playlist-drawer {
+  background: rgba(0, 0, 0, 0.2);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: width 0.4s ease;
+  width: 50px;
+}
+
+.playlist-drawer.open {
+  width: 220px;
+}
+
+.list-title {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 0.9rem;
+  padding: 16px 0;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  width: 100%;
+}
+.list-title:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.playlist-items {
+  flex: 1;
+  overflow-y: auto;
+  max-height: 200px;
+  display: flex;
+  flex-direction: column;
+}
+
+.playlist-items::-webkit-scrollbar { width: 4px; }
+.playlist-items::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 2px; }
+
+.playlist-item {
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background 0.2s;
+}
+
+.playlist-item:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.playlist-item.active {
+  color: #fff;
+  font-weight: bold;
+  background: rgba(255, 255, 255, 0.1);
+}
+
 /* ===== 手机端适配 ===== */
 @media (max-width: 768px) {
   .main-title { font-size: 2rem; }
@@ -226,4 +367,7 @@ body {
   .icons-row { justify-content: center; }
   .glass-panel { padding: 30px 20px; }
   .email-item { font-size: 0.85rem; }
+  
+  .music-player { top: 15px; right: 15px; transform: scale(0.9); transform-origin: top right; }
+  .playlist-drawer.open { width: 180px; }
 }
