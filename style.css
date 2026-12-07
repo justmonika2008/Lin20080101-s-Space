@@ -226,7 +226,7 @@ body {
   right: 30px;
   display: flex;
   z-index: 999;
-  padding: 0;
+  padding: 0 !important; /* 覆盖掉面板默认的内边距 */
   overflow: hidden;
   border-radius: 16px;
   transition: all 0.3s ease;
@@ -240,7 +240,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-width: 180px;
+  min-width: 200px; /* 稍微加宽一点 */
 }
 
 .now-playing-label {
@@ -250,7 +250,7 @@ body {
 }
 
 .song-title-container {
-  width: 180px;
+  width: 200px;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -304,11 +304,11 @@ body {
   display: flex;
   flex-direction: column;
   transition: width 0.4s ease;
-  width: 50px;
+  width: 50px; /* 收起时的宽度 */
 }
 
 .playlist-drawer.open {
-  width: 220px;
+  width: 240px; /* 展开时的宽度 */
 }
 
 .list-title {
@@ -328,7 +328,7 @@ body {
 .playlist-items {
   flex: 1;
   overflow-y: auto;
-  max-height: 200px;
+  max-height: 250px;
   display: flex;
   flex-direction: column;
 }
