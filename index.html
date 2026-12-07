@@ -83,6 +83,34 @@
     </div>
   </section>
 
+  <!-- ===== 音乐播放器 ===== -->
+  <div class="music-player glass-panel">
+    <audio id="bgm">
+      <source src="song1.mp3" data-name="stasis-Moe Shop" type="audio/mpeg">
+      <source src="song2.mp3" data-name="latte(feat. 詩歩)-Room97&詩歩" type="audio/mpeg">
+      <source src="song3.mp3" data-name="Sad Machine-Porter Robinson" type="audio/mpeg">
+      <source src="song4.mp3" data-name="Escapism-TEMPLIME&星宮とと" type="audio/mpeg">
+      <source src="song5.mp3" data-name="Blossom-Porter Robinson" type="audio/mpeg">
+      <source src="song6.mp3" data-name="ムーンライト-星街すいせい" type="audio/mpeg">
+      <source src="song7.mp3" data-name="WannaCry-Ninajirachi&Porter Robinson" type="audio/mpeg">
+      <source src="song8.mp3" data-name="Sweet Time-Porter Robinson" type="audio/mpeg">
+      <source src="song9.mp3" data-name="半梦-ChiliChill" type="audio/mpeg">
+      <source src="song10.mp3" data-name="时光盲盒-ChiliChill乐团" type="audio/mpeg">
+      <source src="song11.mp3" data-name="Shelter-Porter Robinson&Madeon" type="audio/mpeg">
+      <source src="song12.mp3" data-name="Sea Of Voices-Porter Robinson" type="audio/mpeg">
+    </audio>
+    
+    <button id="music-btn" title="播放/暂停">
+      <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="display: none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+    </button>
+    
+    <!-- 用来显示歌名的容器 -->
+    <div class="song-title-container">
+      <span id="song-title">准备就绪</span>
+    </div>
+  </div>
+
   <script src="script.js"></script>
 </body>
 </html>
