@@ -1,16 +1,19 @@
 // ==========================================
-// 第一部分：页面滚动动画
+// 第一部分：页面滚动渐入/过渡动画
 // ==========================================
 const observerOptions = {
   root: null,
   rootMargin: '0px',
-  threshold: 0.2
+  threshold: 0.1 // 露出 10% 就触发动画
 };
 
-const observer = new IntersectionObserver((entries, observer) => {
+const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
+    } else {
+      // 滚出视口时移除，以便下次滚回来重新播放动画
+      entry.target.classList.remove('visible');
     }
   });
 }, observerOptions);
@@ -19,6 +22,7 @@ document.querySelectorAll('.fade-in-element').forEach(el => {
   observer.observe(el);
 });
 
+// 首屏加载完毕立即显示第一页元素
 window.addEventListener('load', () => {
   const firstPageElements = document.querySelectorAll('.page-1 .fade-in-element');
   firstPageElements.forEach(el => {
@@ -27,7 +31,7 @@ window.addEventListener('load', () => {
 });
 
 // ==========================================
-// 第二部分：音乐播放器逻辑（带歌单与抽屉）
+// 第二部分：音乐播放器逻辑
 // ==========================================
 const bgm = document.getElementById('bgm');
 const musicBtn = document.getElementById('music-btn');
@@ -50,7 +54,6 @@ if (sources.length > 0) {
     item.className = 'playlist-item';
     item.textContent = songName;
     
-    // 点击歌单里的某一首歌
     item.addEventListener('click', () => {
       playSong(index);
       if (window.innerWidth < 768) {
@@ -67,19 +70,17 @@ function updateUI() {
   const songName = sources[currentIndex].getAttribute('data-name') || `歌曲 ${currentIndex + 1}`;
   songTitle.textContent = songName;
   
-  // 歌名切换动画
   songTitle.classList.remove('animate-title');
   void songTitle.offsetWidth; 
   songTitle.classList.add('animate-title');
 
-  // 更新高亮
   document.querySelectorAll('.playlist-item').forEach((item, idx) => {
     if (idx === currentIndex) item.classList.add('active');
     else item.classList.remove('active');
   });
 }
 
-// 核心：播放指定索引的歌曲
+// 播放指定索引的歌曲
 function playSong(index) {
   currentIndex = index;
   bgm.src = sources[currentIndex].getAttribute('src');
