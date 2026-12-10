@@ -328,9 +328,9 @@ a, p, h1, h2, h3, span {
   height: 100%;
   border: none;
   object-fit: cover;
-  /* 👇 关键修复：禁用鼠标事件拦截，让滚轮能穿透过去 */
-  pointer-events: none; 
-  touch-action: pan-y;
+  /* 去除 pointer-events: none，恢复视频的点击交互 */
+  /* 保留 touch-action 允许手机在视频上滑动网页 */
+  touch-action: pan-y; 
 }
 
 /* ===== VRChat ID 标签与跳转按钮 ===== */
