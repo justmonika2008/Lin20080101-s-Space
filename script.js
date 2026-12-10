@@ -361,7 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!isTouchDevice) {
     const tiltElements = document.querySelectorAll('.glass-panel:not(#music-player):not(#back-to-top), .file-card');
     tiltElements.forEach(el => {
-      if (el.closest('#page-4')) return;
+      if (el.closest('#page-4') || el.closest('#page-5')) return;
       el.style.transformStyle = 'preserve-3d';
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
@@ -401,7 +401,7 @@ document.addEventListener('DOMContentLoaded', () => {
     oscillator.start(); oscillator.stop(hoverAudioCtx.currentTime + 0.05);
     oscillator.onended = () => { oscillator.disconnect(); gainNode.disconnect(); };
   }
-  document.querySelectorAll('a, button, .file-card, .social-circle, .circle-icon, .hover-scale, .hover-slide, .vr-card, .flip-trigger-btn, .music-link-card, .local-playlist li').forEach(target => target.addEventListener('mouseenter', playHoverSound));
+  document.querySelectorAll('a, button, .file-card, .social-circle, .circle-icon, .hover-scale, .hover-slide, .vr-card, .music-link-card').forEach(target => target.addEventListener('mouseenter', playHoverSound));
 
   // ==========================================
   // 骨架屏
