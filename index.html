@@ -151,20 +151,22 @@
     </div>
   </section>
       <!-- ===== 第五页面：音乐嵌入 ===== -->
+    <!-- ===== 第五页面：音乐嵌入 ===== -->
   <section class="page page-5" id="page-5" style="background-image: url('bg5.jpg');">
     <div class="page-4-overlay"></div>
 
     <div class="content-wrapper glass-panel fade-in-element" style="max-width: 1000px; background: transparent; border: none; padding: 0; box-shadow: none;">
       
+      <!-- 包裹整个卡片 -->
       <div class="flip-panel" id="music-flip-panel">
         <div class="flip-panel-inner">
           
-          <!-- ===== 正面：双音乐播放器 ===== -->
+          <!-- ===== 正面 ===== -->
           <div class="flip-panel-front glass-panel">
             
-            <!-- 顶部控制栏 (注意这里的 id="flip-btn-front") -->
+            <!-- 直接使用 onclick 触发类名切换 -->
             <div class="flip-top-bar">
-              <div class="flip-trigger-btn" id="flip-btn-front" title="切换到本地歌单">
+              <div class="flip-trigger-btn" onclick="document.getElementById('music-flip-panel').classList.toggle('flipped')" title="点击翻面">
                 <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor">
                   <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
                   <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
@@ -193,12 +195,12 @@
             </div>
           </div>
 
-          <!-- ===== 背面：本地歌单 ===== -->
+          <!-- ===== 背面 ===== -->
           <div class="flip-panel-back glass-panel">
             
-            <!-- 顶部控制栏 (注意这里的 id="flip-btn-back") -->
+            <!-- 背面也有一个按钮，同样用 onclick 翻回来 -->
             <div class="flip-top-bar">
-              <div class="flip-trigger-btn" id="flip-btn-back" title="翻回正面">
+              <div class="flip-trigger-btn" onclick="document.getElementById('music-flip-panel').classList.toggle('flipped')" title="回到在线">
                 <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor">
                   <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
                   <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
@@ -212,8 +214,21 @@
             </div>
 
             <div class="local-playlist-container">
+              <!-- 注意：为了防止 JS 报错导致不显示，我把列表直接写在了 HTML 里 -->
               <ul class="local-playlist" id="local-playlist-ul">
-                <!-- JS 会自动填充 -->
+                <li onclick="if(typeof playSong === 'function') playSong(0);"><span class="song-index">01</span><span class="song-name-text">踊れマリア</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(1);"><span class="song-index">02</span><span class="song-name-text">stasis-Moe Shop</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(2);"><span class="song-index">03</span><span class="song-name-text">latte(feat. 詩歩)</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(3);"><span class="song-index">04</span><span class="song-name-text">Sad Machine</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(4);"><span class="song-index">05</span><span class="song-name-text">Escapism</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(5);"><span class="song-index">06</span><span class="song-name-text">Blossom</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(6);"><span class="song-index">07</span><span class="song-name-text">ムーンライト</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(7);"><span class="song-index">08</span><span class="song-name-text">WannaCry</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(8);"><span class="song-index">09</span><span class="song-name-text">Sweet Time</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(9);"><span class="song-index">10</span><span class="song-name-text">半梦</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(10);"><span class="song-index">11</span><span class="song-name-text">时光盲盒</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(11);"><span class="song-index">12</span><span class="song-name-text">Shelter</span></li>
+                <li onclick="if(typeof playSong === 'function') playSong(12);"><span class="song-index">13</span><span class="song-name-text">Sea Of Voices</span></li>
               </ul>
             </div>
           </div>
