@@ -361,9 +361,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!isTouchDevice) {
     const tiltElements = document.querySelectorAll('.glass-panel:not(#music-player):not(#back-to-top), .file-card');
     tiltElements.forEach(el => {
-      // 跳过 VRChat 页面内部的元素
       if (el.closest('#page-4')) return;
-
       el.style.transformStyle = 'preserve-3d';
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
@@ -403,12 +401,12 @@ document.addEventListener('DOMContentLoaded', () => {
     oscillator.start(); oscillator.stop(hoverAudioCtx.currentTime + 0.05);
     oscillator.onended = () => { oscillator.disconnect(); gainNode.disconnect(); };
   }
-  document.querySelectorAll('a, button, .file-card, .social-circle, .circle-icon, .hover-scale, .hover-slide, .vr-card').forEach(target => target.addEventListener('mouseenter', playHoverSound));
+  document.querySelectorAll('a, button, .file-card, .social-circle, .circle-icon, .hover-scale, .hover-slide, .vr-card, .flip-trigger-btn, .music-link-card, .local-playlist li').forEach(target => target.addEventListener('mouseenter', playHoverSound));
 
   // ==========================================
   // 骨架屏
   // ==========================================
-  document.querySelectorAll('.page-0, .page-1, .page-2, .page-3, .page-4').forEach(page => {
+  document.querySelectorAll('.page-0, .page-1, .page-2, .page-3, .page-4, .page-5').forEach(page => {
     const skeleton = document.createElement('div');
     skeleton.className = 'bg-skeleton';
     page.appendChild(skeleton);
@@ -482,6 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const pauseTarget1 = document.getElementById('page-3');
     const pauseTarget2 = document.getElementById('page-4');
+    const pauseTarget3 = document.getElementById('page-5');
     const particleObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -490,9 +489,11 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           const r3 = document.getElementById('page-3').getBoundingClientRect();
           const r4 = document.getElementById('page-4').getBoundingClientRect();
+          const r5 = document.getElementById('page-5').getBoundingClientRect();
           const inView3 = r3.top < window.innerHeight && r3.bottom > 0;
           const inView4 = r4.top < window.innerHeight && r4.bottom > 0;
-          if (!inView3 && !inView4 && isParticlePaused) { 
+          const inView5 = r5.top < window.innerHeight && r5.bottom > 0;
+          if (!inView3 && !inView4 && !inView5 && isParticlePaused) { 
             isParticlePaused = false; 
             animateParticles(); 
           }
@@ -501,6 +502,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.1 });
     if (pauseTarget1) particleObserver.observe(pauseTarget1);
     if (pauseTarget2) particleObserver.observe(pauseTarget2);
+    if (pauseTarget3) particleObserver.observe(pauseTarget3);
   }
 
   // ==========================================
@@ -586,9 +588,11 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       const r3 = document.getElementById('page-3').getBoundingClientRect();
       const r4 = document.getElementById('page-4').getBoundingClientRect();
+      const r5 = document.getElementById('page-5').getBoundingClientRect();
       const inView3 = r3.top < window.innerHeight && r3.bottom > 0;
       const inView4 = r4.top < window.innerHeight && r4.bottom > 0;
-      if (!inView3 && !inView4) {
+      const inView5 = r5.top < window.innerHeight && r5.bottom > 0;
+      if (!inView3 && !inView4 && !inView5) {
         isParticlePaused = false;
         if (typeof animateParticles === 'function') animateParticles();
       }
@@ -596,66 +600,3 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
-  // ==========================================
-   // ==========================================
-  // 本地歌单生成与高亮联动
-  // ==========================================
-   // ==========================================
-  // 音乐面板 3D 翻转 & 本地歌单生成 (终极修复版)
-  // ==========================================
-  const flipPanel = document.getElementById('music-flip-panel');
-  const btnFront = document.getElementById('flip-btn-front');
-  const btnBack = document.getElementById('flip-btn-back');
-  
-  if (flipPanel && btnFront && btnBack) {
-    // 绑定正面翻转按钮
-    btnFront.addEventListener('click', (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      flipPanel.classList.add('flipped');
-      console.log("点击了正面，已翻转到背面");
-    });
-
-    // 绑定背面翻转按钮
-    btnBack.addEventListener('click', (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      flipPanel.classList.remove('flipped');
-      console.log("点击了背面，已翻回正面");
-    });
-
-    // 动态生成本地歌单列表
-    const playlistUl = document.getElementById('local-playlist-ul');
-    const audioSources = document.querySelectorAll('#bgm source');
-
-    if (playlistUl && audioSources.length > 0) {
-      audioSources.forEach((source, index) => {
-        const songName = source.getAttribute('data-name') || `歌曲 ${index + 1}`;
-        
-        const li = document.createElement('li');
-        li.innerHTML = `
-          <span class="song-index">${(index + 1).toString().padStart(2, '0')}</span>
-          <span class="song-name-text">${songName}</span>
-        `;
-        
-        li.addEventListener('click', () => {
-          if (typeof playSong === 'function') playSong(index);
-          flipPanel.classList.remove('flipped'); // 点击歌曲后自动翻回
-        });
-
-        playlistUl.appendChild(li);
-      });
-
-      // 高亮状态联动
-      const playLists = playlistUl.querySelectorAll('li');
-      const originalUpdateUI = window.updateUI || updateUI; 
-      
-      window.updateUI = function(index) {
-        if (typeof originalUpdateUI === 'function') originalUpdateUI(index);
-        playLists.forEach((li, i) => {
-          if (i === index) li.classList.add('active');
-          else li.classList.remove('active');
-        });
-      };
-    }
-  }
