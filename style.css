@@ -43,7 +43,7 @@ a, p, h1, h2, h3, span {
   background-color: rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  opacity: 1; z-index: 1; 
+  opacity: 1; z-index: 1; pointer-events: none; 
   transition: backdrop-filter 0.1s linear, background-color 0.1s linear;
 }
 .welcome-text, .scroll-hint-minimal { position: relative; z-index: 2; }
@@ -264,47 +264,14 @@ a, p, h1, h2, h3, span {
 .vr-card-text small { font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
 
 /* 照片墙按钮 (真实图片封面) */
-.gallery-card { 
-  cursor: pointer; 
-  position: relative; 
-  overflow: hidden;
-}
-.gallery-cover-img {
-  width: 200px;
-  height: 115px;
-  object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  transition: transform 0.4s ease, filter 0.4s ease;
-}
-.gallery-card:hover .gallery-cover-img {
-  transform: scale(1.05);
-  filter: brightness(0.6);
-}
-.gallery-hover-icon {
-  position: absolute;
-  top: 73px;
-  left: 115px;
-  transform: translate(-50%, -50%) scale(0.5);
-  font-size: 2rem;
-  color: #fff;
-  opacity: 0;
-  transition: all 0.3s ease;
-  pointer-events: none;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.8);
-}
-.gallery-card:hover .gallery-hover-icon {
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-}
+.gallery-card { cursor: pointer; position: relative; overflow: hidden; }
+.gallery-cover-img { width: 200px; height: 115px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); transition: transform 0.4s ease, filter 0.4s ease; }
+.gallery-card:hover .gallery-cover-img { transform: scale(1.05); filter: brightness(0.6); }
+.gallery-hover-icon { position: absolute; top: 73px; left: 115px; transform: translate(-50%, -50%) scale(0.5); font-size: 2rem; color: #fff; opacity: 0; transition: all 0.3s ease; pointer-events: none; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+.gallery-card:hover .gallery-hover-icon { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 /* 照片墙全屏弹窗 */
-.gallery-modal {
-  position: fixed; inset: 0; background: rgba(10, 10, 10, 0.95);
-  backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
-  z-index: 15000; display: flex; flex-direction: column;
-  opacity: 0; visibility: hidden; transition: all 0.4s ease;
-}
+.gallery-modal { position: fixed; inset: 0; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); z-index: 15000; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: all 0.4s ease; }
 .gallery-modal.show { opacity: 1; visibility: visible; }
 .gallery-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
 .gallery-header h2 { font-size: 1.5rem; font-weight: 400; }
@@ -315,133 +282,48 @@ a, p, h1, h2, h3, span {
 .gallery-grid img:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
 
 /* ===== 适配 B 站内嵌视频 ===== */
-.bilibili-embed {
-  width: 200px; 
-  height: 115px; 
-  position: relative;
-  border-radius: 10px;
-  overflow: hidden;
-  background: #000;
-}
-.bilibili-embed iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-  object-fit: cover;
-  /* 去除 pointer-events: none，恢复视频的点击交互 */
-  /* 保留 touch-action 允许手机在视频上滑动网页 */
-  touch-action: pan-y; 
-}
+.bilibili-embed { width: 200px; height: 115px; position: relative; border-radius: 10px; overflow: hidden; background: #000; }
+.bilibili-embed iframe { width: 100%; height: 100%; border: none; object-fit: cover; pointer-events: none; touch-action: pan-y; }
 
 /* ===== VRChat ID 标签与跳转按钮 ===== */
-.vrchat-id-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-.vrchat-id-tag {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-size: 0.95rem;
-  letter-spacing: 1px;
-  color: #fff;
-  font-family: monospace;
-}
-.status-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #00ff88;
-  border-radius: 50%;
-  box-shadow: 0 0 8px #00ff88;
-}
-.vrchat-link-btn {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
-  text-decoration: none;
-  transition: all 0.3s ease;
-}
-.vrchat-link-btn:hover {
-  background: rgba(255, 255, 255, 0.3);
-  border-color: #fff;
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
-}
-/* =======================================
-   音乐页面 (page-5) 专属排版
-   ======================================= */
-.page-5 {
-  /* 这里留空就行，或者如果你想要图片固定就加上 */
-  background-size: cover;
-  background-position: center;
-}
+.vrchat-id-row { display: flex; align-items: center; gap: 15px; }
+.vrchat-id-tag { display: flex; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.2); padding: 10px 20px; border-radius: 30px; font-size: 0.95rem; letter-spacing: 1px; color: #fff; font-family: monospace; }
+.status-dot { width: 8px; height: 8px; background-color: #00ff88; border-radius: 50%; box-shadow: 0 0 8px #00ff88; }
+.vrchat-link-btn { display: flex; justify-content: center; align-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; text-decoration: none; transition: all 0.3s ease; }
+.vrchat-link-btn:hover { background: rgba(255, 255, 255, 0.3); border-color: #fff; box-shadow: 0 0 15px rgba(255, 255, 255, 0.5); }
 
-.music-section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #fff;
-  text-align: center;
-}
+/* ===== 音乐页 3D 翻转卡片 ===== */
+.flip-panel { perspective: 2000px; width: 100%; min-height: 600px; position: relative; }
+.flip-panel-inner { position: relative; width: 100%; height: 100%; min-height: 600px; transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); transform-style: preserve-3d; }
+.flip-panel.flipped .flip-panel-inner { transform: rotateY(180deg); }
+.flip-panel-front, .flip-panel-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; padding: 50px; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; border-radius: 24px; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3); }
+.flip-panel-back { transform: rotateY(180deg); }
+.flip-top-bar { position: absolute; top: 20px; right: 20px; z-index: 99; }
+.flip-trigger-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.3); padding: 10px 15px; border-radius: 30px; cursor: pointer; font-size: 0.85rem; color: #fff; transition: all 0.3s ease; user-select: none; }
+.flip-trigger-btn:hover { background: rgba(255, 255, 255, 0.3); transform: scale(1.05); }
 
-.music-embeds-layout {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  width: 100%;
-}
+/* ===== 新的音乐跳转卡片样式 ===== */
+.music-embeds-layout { display: flex; justify-content: space-between; gap: 30px; width: 100%; }
+.music-embed-item { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+.music-link-card { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 16px; padding: 40px 20px; text-decoration: none; color: #fff; transition: all 0.3s ease; height: 300px; }
+.music-link-card:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); border-color: rgba(255, 255, 255, 0.4); }
+.music-icon { width: 60px; height: 60px; margin-bottom: 20px; opacity: 0.8; transition: opacity 0.3s, transform 0.3s; }
+.music-link-card:hover .music-icon { opacity: 1; transform: scale(1.1); }
+.music-link-card h3 { font-size: 1.5rem; font-weight: 500; margin-bottom: 10px; }
+.music-link-card p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); text-align: center; }
+.music-iframe-container { display: none !important; }
 
-.music-embed-item {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
+/* 本地歌单列表样式 */
+.local-playlist-container { flex: 1; width: 100%; max-height: 420px; overflow-y: auto; background: rgba(0, 0, 0, 0.2); border-radius: 16px; padding: 10px; box-sizing: border-box; }
+.local-playlist-container::-webkit-scrollbar { width: 6px; }
+.local-playlist-container::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 3px; }
+.local-playlist { list-style: none; padding: 0; margin: 0; }
+.local-playlist li { display: flex; align-items: center; gap: 15px; padding: 12px 20px; border-radius: 10px; cursor: pointer; transition: background 0.3s; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.local-playlist li:hover { background: rgba(255, 255, 255, 0.1); }
+.local-playlist li.active { background: rgba(255, 126, 179, 0.2); border-left: 3px solid #ff7eb3; }
+.local-playlist .song-index { color: rgba(255, 255, 255, 0.5); font-family: monospace; width: 20px; }
+.local-playlist .song-name-text { flex: 1; color: #fff; font-size: 0.95rem; }
 
-.music-brand-title {
-  font-size: 1.2rem;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 400;
-  text-align: center;
-}
-
-/* 给 iframe 加一个磨砂边框包裹 */
-.music-iframe-container {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 15px;
-  border-radius: 16px;
-  height: 380px; /* 统一高度，让方块看起来更大更饱满 */
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-.music-iframe-container iframe {
-  flex: 1;
-  width: 100% !important;
-  height: 100% !important;
-  border-radius: 8px;
-  border: none;
-}
-/* 手机端适配：自动变成上下堆叠 */
-@media (max-width: 768px) {
-  .music-embeds-layout {
-    flex-direction: column;
-  }
-  .music-iframe-container {
-    height: auto;
-    min-height: 350px;
-  }
-}
 /* ===== 手机端适配 ===== */
 @media (max-width: 768px) {
   .welcome-text h1 { font-size: 2.5rem; }
@@ -470,166 +352,13 @@ a, p, h1, h2, h3, span {
   .vr-card { flex-direction: column; align-items: flex-start; }
   .gallery-grid { padding: 20px; grid-template-columns: 1fr; }
   .vrchat-id-row { justify-content: center; flex-wrap: wrap; margin-bottom: 20px; }
+  .bilibili-embed, .gallery-cover-img { width: 100%; height: 160px; }
+  .gallery-hover-icon { top: 80px; left: 50%; opacity: 1; transform: translate(-50%, -50%) scale(1); }
   
-  .bilibili-embed, .gallery-cover-img {
-    width: 100%;
-    height: 160px;
-  }
-  .gallery-hover-icon {
-    top: 80px;
-    left: 50%;
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
-/* ===== 音乐页 3D 翻转卡片 ===== */
-.flip-panel {
-  perspective: 2000px;
-  width: 100%;
-  min-height: 600px;
-}
-
-.flip-panel-inner {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 600px;
-  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  transform-style: preserve-3d;
-}
-
-.flip-panel.flipped .flip-panel-inner {
-  transform: rotateY(180deg);
-}
-
-/* 修改正面 */
-.flip-panel-front {
-  /* 原有代码... */
-  z-index: 2; /* 增加层级 */
-  pointer-events: auto; /* 允许点击 */
-}
-
-/* 修改背面 */
-.flip-panel-back {
-  /* 原有代码... */
-  transform: rotateY(180deg);
-  z-index: 1;
-  pointer-events: auto; 
-}
-
-/* 翻转时调整层级 */
-.flip-panel.flipped .flip-panel-front {
-  pointer-events: none; /* 翻到背面时，禁用正面的点击 */
-}
-.flip-panel.flipped .flip-panel-back {
-  pointer-events: auto;
-  z-index: 2;
-}
-
-/* 右上角翻转按钮 */
-.flip-trigger-btn {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 8px 15px;
-  border-radius: 30px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
-  transition: all 0.3s ease;
-  z-index: 10;
-}
-.flip-trigger-btn svg {
-  width: 18px;
-  height: 18px;
-  transform: scaleX(-1); /* 图一图标翻转一下更像 */
-}
-.flip-trigger-btn:hover {
-  background: rgba(255, 255, 255, 0.25);
-  color: #fff;
-}
-.flip-back-btn {
-  border-radius: 50%;
-  padding: 10px;
-  width: 44px;
-  height: 44px;
-  justify-content: center;
-}
-
-/* 音乐播放器容器样式 */
-.music-iframe-container {
-  height: 380px;
-  display: flex;
-  flex-direction: column;
-}
-.music-iframe-container iframe {
-  flex: 1;
-  width: 100% !important;
-  height: 100% !important;
-}
-
-/* 本地歌单列表样式 */
-.local-playlist-container {
-  flex: 1;
-  width: 100%;
-  max-height: 420px;
-  overflow-y: auto;
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 16px;
-  padding: 10px;
-  box-sizing: border-box;
-}
-/* 滚动条美化 */
-.local-playlist-container::-webkit-scrollbar { width: 6px; }
-.local-playlist-container::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.3); border-radius: 3px; }
-
-.local-playlist {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.local-playlist li {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  padding: 12px 20px;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: background 0.3s;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.local-playlist li:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.local-playlist li.active {
-  background: rgba(255, 126, 179, 0.2);
-  border-left: 3px solid #ff7eb3;
-}
-
-.local-playlist .song-index {
-  color: rgba(255, 255, 255, 0.5);
-  font-family: monospace;
-  width: 20px;
-}
-.local-playlist .song-name-text {
-  flex: 1;
-  color: #fff;
-  font-size: 0.95rem;
-}
-
-@media (max-width: 768px) {
   .flip-panel, .flip-panel-inner { min-height: 750px; }
   .flip-panel-front, .flip-panel-back { padding: 20px; }
   .music-embeds-layout { flex-direction: column; }
-  .music-iframe-container { height: 300px; margin-bottom: 20px; }
-  .flip-trigger-btn span { display: none; } /* 手机端隐藏文字，只留图标 */
-  .flip-trigger-btn { padding: 8px; width: 36px; height: 36px; border-radius: 50%; justify-content: center; }
+  .music-link-card { height: 200px; }
+  .flip-trigger-btn span { display: none; }
+  .flip-trigger-btn { padding: 10px; width: 40px; height: 40px; border-radius: 50%; }
 }
