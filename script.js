@@ -596,3 +596,54 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 });
+  // ==========================================
+  // 音乐面板 3D 翻转 & 本地歌单生成
+  // ==========================================
+  const flipPanel = document.getElementById('music-flip-panel');
+  const flipTriggerBtns = document.querySelectorAll('.flip-trigger-btn');
+  
+  if (flipPanel) {
+    // 点击任意翻转按钮切换状态
+    flipTriggerBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation(); // 阻止事件冒泡
+        flipPanel.classList.toggle('flipped');
+      });
+    });
+
+    // 动态生成本地歌单列表
+    const playlistUl = document.getElementById('local-playlist-ul');
+    const audioSources = document.querySelectorAll('#bgm source');
+
+    if (playlistUl && audioSources.length > 0) {
+      audioSources.forEach((source, index) => {
+        const songName = source.getAttribute('data-name') || `歌曲 ${index + 1}`;
+        
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span class="song-index">${(index + 1).toString().padStart(2, '0')}</span>
+          <span class="song-name-text">${songName}</span>
+        `;
+        
+        // 点击列表项切换并播放对应歌曲
+        li.addEventListener('click', () => {
+          playSong(index);
+          flipPanel.classList.remove('flipped'); // 选中后自动翻回正面
+        });
+
+        playlistUl.appendChild(li);
+      });
+
+      // 可选：高亮当前正在播放的歌曲
+      const playLists = playlistUl.querySelectorAll('li');
+      // 每次切歌时更新 UI
+      const originalUpdateUI = updateUI;
+      updateUI = function(index) {
+        originalUpdateUI(index);
+        playLists.forEach((li, i) => {
+          if (i === index) li.classList.add('active');
+          else li.classList.remove('active');
+        });
+      };
+    }
+  }
