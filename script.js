@@ -600,38 +600,62 @@ document.addEventListener('DOMContentLoaded', () => {
    // ==========================================
   // 本地歌单生成与高亮联动
   // ==========================================
-  const playlistUl = document.getElementById('local-playlist-ul');
-  const audioSources = document.querySelectorAll('#bgm source');
+   // ==========================================
+  // 音乐面板 3D 翻转 & 本地歌单生成 (终极修复版)
+  // ==========================================
   const flipPanel = document.getElementById('music-flip-panel');
-
-  if (playlistUl && audioSources.length > 0) {
-    audioSources.forEach((source, index) => {
-      const songName = source.getAttribute('data-name') || `歌曲 ${index + 1}`;
-      
-      const li = document.createElement('li');
-      li.innerHTML = `
-        <span class="song-index">${(index + 1).toString().padStart(2, '0')}</span>
-        <span class="song-name-text">${songName}</span>
-      `;
-      
-      // 点击列表项播放，并自动翻回正面
-      li.addEventListener('click', () => {
-        if(typeof playSong === 'function') playSong(index);
-        if (flipPanel) flipPanel.classList.remove('flipped'); 
-      });
-
-      playlistUl.appendChild(li);
+  const btnFront = document.getElementById('flip-btn-front');
+  const btnBack = document.getElementById('flip-btn-back');
+  
+  if (flipPanel && btnFront && btnBack) {
+    // 绑定正面翻转按钮
+    btnFront.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      flipPanel.classList.add('flipped');
+      console.log("点击了正面，已翻转到背面");
     });
 
-    // 高亮当前正在播放的歌曲
-    const playLists = playlistUl.querySelectorAll('li');
-    const originalUpdateUI = window.updateUI || updateUI; 
-    
-    window.updateUI = function(index) {
-      if(typeof originalUpdateUI === 'function') originalUpdateUI(index);
-      playLists.forEach((li, i) => {
-        if (i === index) li.classList.add('active');
-        else li.classList.remove('active');
+    // 绑定背面翻转按钮
+    btnBack.addEventListener('click', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      flipPanel.classList.remove('flipped');
+      console.log("点击了背面，已翻回正面");
+    });
+
+    // 动态生成本地歌单列表
+    const playlistUl = document.getElementById('local-playlist-ul');
+    const audioSources = document.querySelectorAll('#bgm source');
+
+    if (playlistUl && audioSources.length > 0) {
+      audioSources.forEach((source, index) => {
+        const songName = source.getAttribute('data-name') || `歌曲 ${index + 1}`;
+        
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span class="song-index">${(index + 1).toString().padStart(2, '0')}</span>
+          <span class="song-name-text">${songName}</span>
+        `;
+        
+        li.addEventListener('click', () => {
+          if (typeof playSong === 'function') playSong(index);
+          flipPanel.classList.remove('flipped'); // 点击歌曲后自动翻回
+        });
+
+        playlistUl.appendChild(li);
       });
-    };
+
+      // 高亮状态联动
+      const playLists = playlistUl.querySelectorAll('li');
+      const originalUpdateUI = window.updateUI || updateUI; 
+      
+      window.updateUI = function(index) {
+        if (typeof originalUpdateUI === 'function') originalUpdateUI(index);
+        playLists.forEach((li, i) => {
+          if (i === index) li.classList.add('active');
+          else li.classList.remove('active');
+        });
+      };
+    }
   }
