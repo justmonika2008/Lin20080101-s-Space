@@ -502,27 +502,28 @@ a, p, h1, h2, h3, span {
   transform: rotateY(180deg);
 }
 
-.flip-panel-front, .flip-panel-back {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  -webkit-backface-visibility: hidden; 
-  backface-visibility: hidden;
-  padding: 50px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-sizing: border-box;
-  border-radius: 24px;
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+/* 修改正面 */
+.flip-panel-front {
+  /* 原有代码... */
+  z-index: 2; /* 增加层级 */
+  pointer-events: auto; /* 允许点击 */
 }
 
+/* 修改背面 */
 .flip-panel-back {
+  /* 原有代码... */
   transform: rotateY(180deg);
+  z-index: 1;
+  pointer-events: auto; 
+}
+
+/* 翻转时调整层级 */
+.flip-panel.flipped .flip-panel-front {
+  pointer-events: none; /* 翻到背面时，禁用正面的点击 */
+}
+.flip-panel.flipped .flip-panel-back {
+  pointer-events: auto;
+  z-index: 2;
 }
 
 /* 右上角翻转按钮 */
