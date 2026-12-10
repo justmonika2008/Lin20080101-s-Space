@@ -377,7 +377,60 @@ a, p, h1, h2, h3, span {
   border-color: #fff;
   box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
 }
+/* =======================================
+   音乐页面 (page-5) 专属排版
+   ======================================= */
+.page-5 {
+  background-color: #0f111a; /* 给个深邃的暗色背景 */
+}
 
+.music-section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+}
+
+.music-embeds-layout {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  width: 100%;
+}
+
+.music-embed-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.music-brand-title {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
+  text-align: center;
+}
+
+/* 给 iframe 加一个磨砂边框包裹 */
+.music-iframe-container {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 16px;
+  height: 350px; /* 固定高度，确保两边齐平 */
+}
+
+/* 手机端适配：自动变成上下堆叠 */
+@media (max-width: 768px) {
+  .music-embeds-layout {
+    flex-direction: column;
+  }
+  .music-iframe-container {
+    height: auto;
+    min-height: 350px;
+  }
+}
 /* ===== 手机端适配 ===== */
 @media (max-width: 768px) {
   .welcome-text h1 { font-size: 2.5rem; }
