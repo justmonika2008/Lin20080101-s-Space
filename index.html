@@ -150,8 +150,7 @@
       <div class="scroll-hint-bottom">Rolling Down To Continue.</div>
     </div>
   </section>
-  <!-- ===== 第五页面：音乐嵌入（新页面） ===== -->
-   <!-- ===== 第五页面：音乐嵌入 ===== -->
+    <!-- ===== 第五页面：音乐嵌入 ===== -->
   <section class="page page-5" id="page-5" style="background-image: url('bg5.jpg');">
     <div class="page-4-overlay"></div>
 
@@ -162,13 +161,16 @@
           
           <!-- ===== 正面：双音乐播放器 ===== -->
           <div class="flip-panel-front glass-panel">
-            <!-- 翻转按钮 (使用图一的 SVG 图标) -->
-            <div class="flip-trigger-btn" title="切换到本地歌单">
-              <span>加载不出来？听本地歌曲吧</span>
-              <svg viewBox="0 0 512 512" width="24" height="24" fill="currentColor">
-                <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
-                <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
-              </svg>
+            
+            <!-- 点击翻转按钮 -->
+            <div class="flip-top-bar">
+              <div class="flip-trigger-btn" title="切换到本地歌单" onclick="document.getElementById('music-flip-panel').classList.toggle('flipped')">
+                <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor">
+                  <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
+                  <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
+                </svg>
+                <span>听本地歌曲</span>
+              </div>
             </div>
 
             <div class="center-block" style="margin-bottom: 50px;">
@@ -193,12 +195,15 @@
 
           <!-- ===== 背面：本地歌单 ===== -->
           <div class="flip-panel-back glass-panel">
-            <!-- 翻转按钮 (背面也有一个，方便翻回来) -->
-            <div class="flip-trigger-btn flip-back-btn" title="翻回正面">
-              <svg viewBox="0 0 512 512" width="24" height="24" fill="currentColor">
-                <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
-                <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
-              </svg>
+            
+            <div class="flip-top-bar">
+              <div class="flip-trigger-btn" title="翻回正面" onclick="document.getElementById('music-flip-panel').classList.toggle('flipped')">
+                <svg viewBox="0 0 512 512" width="16" height="16" fill="currentColor">
+                  <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
+                  <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
+                </svg>
+                <span>回到在线</span>
+              </div>
             </div>
 
             <div class="center-block" style="margin-bottom: 30px;">
@@ -206,9 +211,8 @@
             </div>
 
             <div class="local-playlist-container">
-              <!-- 歌单列表：由 JS 自动读取你上方的 audio 标签生成 -->
               <ul class="local-playlist" id="local-playlist-ul">
-                <!-- JS 会在这里插入列表项 -->
+                <!-- JS 会自动填充 -->
               </ul>
             </div>
           </div>
