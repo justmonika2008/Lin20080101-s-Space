@@ -151,53 +151,71 @@
     </div>
   </section>
   <!-- ===== 第五页面：音乐嵌入（新页面） ===== -->
- <section class="page page-5" id="page-5" style="background-image: url('bg5.jpg');">
-    <!-- 👇 新增这行遮罩，防止背景太亮导致字看不清 -->
+   <!-- ===== 第五页面：音乐嵌入 ===== -->
+  <section class="page page-5" id="page-5" style="background-image: url('bg5.jpg');">
     <div class="page-4-overlay"></div>
 
-    <div class="content-wrapper glass-panel fade-in-element" style="max-width: 1000px;">
+    <div class="content-wrapper glass-panel fade-in-element" style="max-width: 1000px; background: transparent; border: none; padding: 0; box-shadow: none;">
       
-      <div class="center-block" style="margin-bottom: 50px;">
-        <h2 class="music-section-title">来听点歌吧。</h2>
-      </div>
+      <div class="flip-panel" id="music-flip-panel">
+        <div class="flip-panel-inner">
+          
+          <!-- ===== 正面：双音乐播放器 ===== -->
+          <div class="flip-panel-front glass-panel">
+            <!-- 翻转按钮 (使用图一的 SVG 图标) -->
+            <div class="flip-trigger-btn" title="切换到本地歌单">
+              <span>加载不出来？听本地歌曲吧</span>
+              <svg viewBox="0 0 512 512" width="24" height="24" fill="currentColor">
+                <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
+                <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
+              </svg>
+            </div>
+
+            <div class="center-block" style="margin-bottom: 50px;">
+              <h2 class="music-section-title">来听点歌吧。</h2>
+            </div>
 
             <div class="music-embeds-layout">
-        
-        <!-- 左侧：SoundCloud -->
-        <div class="music-embed-item">
-          <h3 class="music-brand-title">SoundCloud</h3>
-          <div class="music-iframe-container">
-            <iframe 
-              width="100%" 
-              height="380" 
-              scrolling="no" 
-              frameborder="no" 
-              allow="autoplay; encrypted-media" 
-              src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/2337694254&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true">
-            </iframe>
+              <div class="music-embed-item">
+                <h3 class="music-brand-title">SoundCloud</h3>
+                <div class="music-iframe-container">
+                  <iframe width="100%" height="380" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/2337694254&color=%23ff5500&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true&visual=true"></iframe>
+                </div>
+              </div>
+              <div class="music-embed-item">
+                <h3 class="music-brand-title">Spotify</h3>
+                <div class="music-iframe-container">
+                  <iframe style="border-radius: 12px;" src="https://open.spotify.com/embed/playlist/7ChZ8yHZdksDKN8dwhUXnJ?utm_source=generator&theme=0" width="100%" height="380" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <!-- 右侧：Spotify -->
-        <div class="music-embed-item">
-          <h3 class="music-brand-title">Spotify</h3>
-          <div class="music-iframe-container">
-            <iframe 
-              style="border-radius: 12px;" 
-              src="https://open.spotify.com/embed/playlist/7ChZ8yHZdksDKN8dwhUXnJ?utm_source=generator&theme=0" 
-              width="100%" 
-              height="380" 
-              frameBorder="0" 
-              allowfullscreen="" 
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-              loading="lazy">
-            </iframe>
+          <!-- ===== 背面：本地歌单 ===== -->
+          <div class="flip-panel-back glass-panel">
+            <!-- 翻转按钮 (背面也有一个，方便翻回来) -->
+            <div class="flip-trigger-btn flip-back-btn" title="翻回正面">
+              <svg viewBox="0 0 512 512" width="24" height="24" fill="currentColor">
+                <path d="M448 96H192c-17.7 0-32 14.3-32 32v128c0 17.7 14.3 32 32 32h176v64H128V128h-64v320c0 17.7 14.3 32 32 32h320c17.7 0 32-14.3 32-32V128c0-17.7-14.3-32-32-32zm-80 128H192v-64h176v64z"/>
+                <path d="M320 128l96 96-96 96v-64H96V160h224v-32z"/>
+              </svg>
+            </div>
+
+            <div class="center-block" style="margin-bottom: 30px;">
+              <h2 class="music-section-title">本地音乐库</h2>
+            </div>
+
+            <div class="local-playlist-container">
+              <!-- 歌单列表：由 JS 自动读取你上方的 audio 标签生成 -->
+              <ul class="local-playlist" id="local-playlist-ul">
+                <!-- JS 会在这里插入列表项 -->
+              </ul>
+            </div>
           </div>
-        </div>
 
+        </div>
       </div>
 
-      <div class="scroll-hint-bottom">Rolling Down To Continue.</div>
     </div>
   </section>
   <!-- 右侧滚动指示器 -->
