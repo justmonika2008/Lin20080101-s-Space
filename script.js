@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   glowDiv.id = 'cursor-glow';
   document.body.appendChild(glowDiv);
   const glow = document.getElementById('cursor-glow');
-  
+
   if (!isTouchDevice) {
     document.addEventListener('mousemove', (e) => {
       glow.style.left = e.clientX + 'px';
@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 滚动渐入动画
-  const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+  const observerOptions = { root: null, rootMargin: '0px 0px -10% 0px', threshold: 0.01 };
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) entry.target.classList.add('visible');
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, observerOptions);
   document.querySelectorAll('.fade-in-element').forEach(el => observer.observe(el));
-  
+
   window.addEventListener('load', () => {
     document.querySelectorAll('.page-0 .fade-in-element, .page-1 .fade-in-element').forEach(el => el.classList.add('visible'));
   });
@@ -97,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
       darkOverlay.style.opacity = Math.max(0, 1 - scrollProgress);
       darkOverlay.style.backdropFilter = `blur(${Math.max(0, 20 - scrollProgress * 20)}px)`;
       darkOverlay.style.webkitBackdropFilter = `blur(${Math.max(0, 20 - scrollProgress * 20)}px)`;
-      if (scrollY > 10) startMusic();
     }
 
     // 顶部氛围灯
@@ -115,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (scrollY > windowHeight * 0.8) backToTopBtn.classList.add('show');
       else backToTopBtn.classList.remove('show');
     }
-  });
+  }, { passive: true });
 
   dots.forEach((dot) => {
     dot.addEventListener('click', () => {
@@ -144,6 +143,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const musicBtn = document.getElementById('music-btn');
   const nextBtn = document.getElementById('next-btn');
   const prevBtn = document.getElementById('prev-btn');
+  const volumeBtn = document.getElementById('volume-btn');
+  const volumeSlider = document.getElementById('volume-slider');
+  const volumeSliderContainer = document.getElementById('volume-slider-container');
+  const progressContainer = document.getElementById('progress-container');
+  const progressFill = document.getElementById('progress-fill');
   const iconPlay = document.getElementById('icon-play');
   const iconPause = document.getElementById('icon-pause');
   const songTitle = document.getElementById('song-title');
@@ -156,6 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
   canvas.width = 300; canvas.height = 30;
   document.getElementById('music-player').appendChild(canvas);
   const ctx = canvas.getContext('2d');
+  let visualizerAnimationId = null;
 
   function initAudioVisualizer() {
     if (!audioContext) {
@@ -164,62 +169,114 @@ document.addEventListener('DOMContentLoaded', () => {
       const source = audioContext.createMediaElementSource(bgm);
       source.connect(analyser);
       analyser.connect(audioContext.destination);
-      analyser.fftSize = 64; 
+      analyser.fftSize = 64;
       dataArray = new Uint8Array(analyser.frequencyBinCount);
-      drawGradientVisualizer();
     }
     if (audioContext.state === 'suspended') audioContext.resume();
+    if (!visualizerAnimationId) drawGradientVisualizer();
   }
 
   function drawGradientVisualizer() {
-    requestAnimationFrame(drawGradientVisualizer);
+    visualizerAnimationId = requestAnimationFrame(drawGradientVisualizer);
     if (!analyser) return;
     analyser.getByteFrequencyData(dataArray);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     const barWidth = (canvas.width / dataArray.length) * 2.5;
     let barHeight, x = 0;
     const gradient = ctx.createLinearGradient(0, canvas.height, canvas.width, canvas.height);
-    gradient.addColorStop(0, '#ff7eb3'); gradient.addColorStop(0.5, '#ff758c'); gradient.addColorStop(1, '#8a2387'); 
+    gradient.addColorStop(0, '#ff7eb3'); gradient.addColorStop(0.5, '#ff758c'); gradient.addColorStop(1, '#8a2387');
     for (let i = 0; i < dataArray.length; i++) {
-      barHeight = dataArray[i] / 1.5; 
-      ctx.fillStyle = gradient; 
+      barHeight = dataArray[i] / 1.5;
+      ctx.fillStyle = gradient;
       ctx.fillRect(x, canvas.height - barHeight, barWidth, barHeight);
       x += barWidth + 1;
     }
   }
 
+  function stopVisualizer() {
+    if (visualizerAnimationId) {
+      cancelAnimationFrame(visualizerAnimationId);
+      visualizerAnimationId = null;
+      if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
   function updateUI(index) {
     const songName = sources[index].getAttribute('data-name') || `歌曲 ${index + 1}`;
-    songTitle.textContent = "加载中..."; 
-    songTitle.classList.remove('animate-title'); 
-    void songTitle.offsetWidth; 
+    songTitle.textContent = "加载中...";
+    songTitle.classList.remove('animate-title');
+    void songTitle.offsetWidth;
     songTitle.classList.add('animate-title');
-    
+
+    let canPlayFired = false;
     const onCanPlay = () => {
+      if (canPlayFired) return;
+      canPlayFired = true;
       songTitle.textContent = songName;
       bgm.removeEventListener('canplay', onCanPlay);
     };
     bgm.addEventListener('canplay', onCanPlay);
+    // 3 秒超时 fallback，防止网络慢时一直“加载中”
+    setTimeout(() => {
+      if (!canPlayFired) {
+        songTitle.textContent = songName;
+        bgm.removeEventListener('canplay', onCanPlay);
+      }
+    }, 3000);
   }
 
+  // 预加载缓存
+  const preloadCache = new Map();
   function preloadNextSong(index) {
     const nextIdx = (index + 1) % sources.length;
     const nextSrc = sources[nextIdx].getAttribute('src');
-    const preloader = new Audio();
-    preloader.src = nextSrc;
-    preloader.preload = 'auto';
+    if (!preloadCache.has(nextSrc)) {
+      const preloader = new Audio();
+      preloader.src = nextSrc;
+      preloader.preload = 'auto';
+      preloadCache.set(nextSrc, preloader);
+    }
+  }
+
+  // 淡入淡出
+  let fadeInterval = null;
+  function fadeIn(duration = 300) {
+    const targetVolume = parseFloat(volumeSlider.value);
+    bgm.volume = 0;
+    clearInterval(fadeInterval);
+    const steps = 15;
+    const stepTime = duration / steps;
+    let step = 0;
+    fadeInterval = setInterval(() => {
+      step++;
+      bgm.volume = Math.min(targetVolume, (step / steps) * targetVolume);
+      if (step >= steps) clearInterval(fadeInterval);
+    }, stepTime);
+  }
+  function fadeOut(duration = 200) {
+    const startVolume = bgm.volume;
+    clearInterval(fadeInterval);
+    const steps = 10;
+    const stepTime = duration / steps;
+    let step = 0;
+    fadeInterval = setInterval(() => {
+      step++;
+      bgm.volume = Math.max(0, startVolume * (1 - step / steps));
+      if (step >= steps) clearInterval(fadeInterval);
+    }, stepTime);
   }
 
   function playSong(index) {
     if (index < 0 || index >= sources.length) return;
     currentIndex = index;
-    
+
     initAudioVisualizer();
     bgm.src = sources[currentIndex].getAttribute('src');
     updateUI(currentIndex);
-    
+
+    fadeIn();
     bgm.play().then(() => {
-      iconPlay.style.display = 'none'; 
+      iconPlay.style.display = 'none';
       iconPause.style.display = 'block';
       musicBtn.classList.add('spinning');
       preloadNextSong(currentIndex);
@@ -251,15 +308,20 @@ document.addEventListener('DOMContentLoaded', () => {
     e.stopPropagation();
     if (bgm.paused) {
       initAudioVisualizer();
-      if (!bgm.src) playSong(0); 
+      if (!bgm.src) playSong(0);
       else {
+        fadeIn();
         bgm.play().then(() => {
           iconPlay.style.display = 'none'; iconPause.style.display = 'block';
           musicBtn.classList.add('spinning');
         });
       }
     } else {
-      bgm.pause();
+      fadeOut();
+      setTimeout(() => {
+        bgm.pause();
+        stopVisualizer();
+      }, 200);
       iconPlay.style.display = 'block'; iconPause.style.display = 'none';
       musicBtn.classList.remove('spinning');
     }
@@ -268,6 +330,29 @@ document.addEventListener('DOMContentLoaded', () => {
   nextBtn.addEventListener('click', (e) => { e.stopPropagation(); playSong((currentIndex + 1) % sources.length); });
   prevBtn.addEventListener('click', (e) => { e.stopPropagation(); playSong((currentIndex - 1 + sources.length) % sources.length); });
   bgm.addEventListener('ended', () => { playSong((currentIndex + 1) % sources.length); });
+
+  // 进度条更新
+  bgm.addEventListener('timeupdate', () => {
+    if (!bgm.duration) return;
+    const percent = (bgm.currentTime / bgm.duration) * 100;
+    progressFill.style.width = percent + '%';
+  });
+
+  // 点击/拖动进度条跳转
+  progressContainer.addEventListener('click', (e) => {
+    const rect = progressContainer.getBoundingClientRect();
+    const percent = (e.clientX - rect.left) / rect.width;
+    if (bgm.duration) bgm.currentTime = percent * bgm.duration;
+  });
+
+  // 音量滑块
+  volumeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    volumeSliderContainer.classList.toggle('show');
+  });
+  volumeSlider.addEventListener('input', () => {
+    bgm.volume = parseFloat(volumeSlider.value);
+  });
 
   if (sources.length > 0) {
     songTitle.textContent = sources[0].getAttribute('data-name') || "准备就绪";
@@ -278,11 +363,11 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = lightbox.querySelector('.lightbox-img');
-  
+
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('.lightbox-trigger');
     if (trigger) {
-      e.stopPropagation(); 
+      e.stopPropagation();
       let imgSrc = '';
       if (trigger.tagName === 'IMG') {
         imgSrc = trigger.src;
@@ -293,7 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (imgSrc) {
         lightboxImg.src = imgSrc;
         lightbox.classList.add('show');
-        document.body.style.overflow = 'hidden'; 
+        document.body.style.overflow = 'hidden';
       }
     }
   });
@@ -303,7 +388,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { lightboxImg.src = ''; }, 300);
     const galleryModal = document.getElementById('gallery-modal');
     if (!galleryModal.classList.contains('show')) {
-      document.body.style.overflow = ''; 
+      document.body.style.overflow = '';
     }
   }
 
@@ -337,7 +422,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   document.addEventListener('click', function(e) {
     if (e.target.closest('#lightbox') || e.target.closest('#gallery-modal')) return;
-    
+
     const particleCount = 12;
     for (let i = 0; i < particleCount; i++) {
       const particle = document.createElement('div');
@@ -365,10 +450,10 @@ document.addEventListener('DOMContentLoaded', () => {
       el.style.transformStyle = 'preserve-3d';
       el.addEventListener('mousemove', (e) => {
         const rect = el.getBoundingClientRect();
-        const x = e.clientX - rect.left; const y = e.clientY - rect.top;  
+        const x = e.clientX - rect.left; const y = e.clientY - rect.top;
         const centerX = rect.width / 2; const centerY = rect.height / 2;
-        const rotateX = ((y - centerY) / centerY) * -5; 
-        const rotateY = ((x - centerX) / centerX) * 5;  
+        const rotateX = ((y - centerY) / centerY) * -5;
+        const rotateY = ((x - centerX) / centerX) * 5;
         el.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
       });
       el.addEventListener('mouseleave', () => {
@@ -380,28 +465,31 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // Hover 音效
+  // Hover 音效（事件委托）
   // ==========================================
   let hoverAudioCtx;
   let lastHoverTime = 0;
   function playHoverSound() {
     const now = Date.now();
-    if (now - lastHoverTime < 100) return; 
+    if (now - lastHoverTime < 100) return;
     lastHoverTime = now;
     if (!hoverAudioCtx) hoverAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (hoverAudioCtx.state === 'suspended') hoverAudioCtx.resume();
     const oscillator = hoverAudioCtx.createOscillator();
     const gainNode = hoverAudioCtx.createGain();
     oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(1200, hoverAudioCtx.currentTime); 
+    oscillator.frequency.setValueAtTime(1200, hoverAudioCtx.currentTime);
     oscillator.frequency.exponentialRampToValueAtTime(800, hoverAudioCtx.currentTime + 0.05);
-    gainNode.gain.setValueAtTime(0.05, hoverAudioCtx.currentTime); 
+    gainNode.gain.setValueAtTime(0.05, hoverAudioCtx.currentTime);
     gainNode.gain.exponentialRampToValueAtTime(0.001, hoverAudioCtx.currentTime + 0.05);
     oscillator.connect(gainNode); gainNode.connect(hoverAudioCtx.destination);
     oscillator.start(); oscillator.stop(hoverAudioCtx.currentTime + 0.05);
     oscillator.onended = () => { oscillator.disconnect(); gainNode.disconnect(); };
   }
-  document.querySelectorAll('a, button, .file-card, .social-circle, .circle-icon, .hover-scale, .hover-slide, .vr-card, .music-link-card').forEach(target => target.addEventListener('mouseenter', playHoverSound));
+  const hoverSelector = 'a, button, .file-card, .social-circle, .circle-icon, .hover-scale, .hover-slide, .vr-card, .music-link-card';
+  document.addEventListener('mouseover', (e) => {
+    if (e.target.closest(hoverSelector)) playHoverSound();
+  }, { passive: true });
 
   // ==========================================
   // 骨架屏
@@ -427,7 +515,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (canvasParticle) {
     const pCtx = canvasParticle.getContext('2d');
     let width, height, particles = [];
-    
+
     function resizeCanvas() {
       width = canvasParticle.width = window.innerWidth;
       height = canvasParticle.height = window.innerHeight;
@@ -493,9 +581,9 @@ document.addEventListener('DOMContentLoaded', () => {
           const inView3 = r3.top < window.innerHeight && r3.bottom > 0;
           const inView4 = r4.top < window.innerHeight && r4.bottom > 0;
           const inView5 = r5.top < window.innerHeight && r5.bottom > 0;
-          if (!inView3 && !inView4 && !inView5 && isParticlePaused) { 
-            isParticlePaused = false; 
-            animateParticles(); 
+          if (!inView3 && !inView4 && !inView5 && isParticlePaused) {
+            isParticlePaused = false;
+            animateParticles();
           }
         }
       });
@@ -526,6 +614,8 @@ document.addEventListener('DOMContentLoaded', () => {
     volumeIndicator.classList.add('show');
     clearTimeout(volumeTimer);
     volumeTimer = setTimeout(() => volumeIndicator.classList.remove('show'), 1500);
+    // 同步音量滑块
+    volumeSlider.value = bgm.volume;
   }
 
   window.addEventListener('keydown', (e) => {
@@ -563,7 +653,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const textArea = document.createElement("textarea");
     textArea.value = text; textArea.style.position = "fixed";
     document.body.appendChild(textArea); textArea.focus(); textArea.select();
-    try { document.execCommand('copy'); showToast(`已复制: ${text}`); } 
+    try { document.execCommand('copy'); showToast(`已复制: ${text}`); }
     catch (err) { showToast('复制失败，请手动选择'); }
     document.body.removeChild(textArea);
   }
@@ -585,18 +675,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.hidden) {
       isParticlePaused = true;
       cancelAnimationFrame(particleAnimationId);
+      // 暂停频谱
+      stopVisualizer();
     } else {
-      const r3 = document.getElementById('page-3').getBoundingClientRect();
-      const r4 = document.getElementById('page-4').getBoundingClientRect();
-      const r5 = document.getElementById('page-5').getBoundingClientRect();
-      const inView3 = r3.top < window.innerHeight && r3.bottom > 0;
-      const inView4 = r4.top < window.innerHeight && r4.bottom > 0;
-      const inView5 = r5.top < window.innerHeight && r5.bottom > 0;
-      if (!inView3 && !inView4 && !inView5) {
-        isParticlePaused = false;
-        if (typeof animateParticles === 'function') animateParticles();
-      }
-    }
-  });
-
-});
+      const r3 = document.getElementById
