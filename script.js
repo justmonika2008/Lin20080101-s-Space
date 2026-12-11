@@ -678,4 +678,21 @@ document.addEventListener('DOMContentLoaded', () => {
       // 暂停频谱
       stopVisualizer();
     } else {
-      const r3 = document.getElementById
+      const r3 = document.getElementById('page-3').getBoundingClientRect();
+      const r4 = document.getElementById('page-4').getBoundingClientRect();
+      const r5 = document.getElementById('page-5').getBoundingClientRect();
+      const inView3 = r3.top < window.innerHeight && r3.bottom > 0;
+      const inView4 = r4.top < window.innerHeight && r4.bottom > 0;
+      const inView5 = r5.top < window.innerHeight && r5.bottom > 0;
+      if (!inView3 && !inView4 && !inView5) {
+        isParticlePaused = false;
+        if (typeof animateParticles === 'function') animateParticles();
+      }
+      // 恢复频谱（如果正在播放）
+      if (!bgm.paused && audioContext) {
+        initAudioVisualizer();
+      }
+    }
+  });
+
+});
